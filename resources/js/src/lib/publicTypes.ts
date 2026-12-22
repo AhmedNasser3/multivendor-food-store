@@ -1,0 +1,68 @@
+export type StoreCard = {
+    slug: string;
+    name: string;
+    description: string | null;
+    logo_url: string | null;
+    cover_url: string | null;
+    phone: string | null;
+    whatsapp: string | null;
+    city: string | null;
+    area: string | null;
+    currency: string;
+    rating: number | null;
+    rating_count: number;
+    prep_minutes: number;
+    pickup: boolean;
+    delivery: boolean;
+    dine_in: boolean;
+    is_accepting: boolean;
+    is_open: boolean | null;
+};
+export type PublicOffer = {
+    id: number;
+    name: string;
+    description: string | null;
+    image_url: string | null;
+    items: string[];
+    original_price: number | null;
+    final_price: number;
+    percent: number | null;
+    ends_at: string | null;
+    currency: string;
+    store: { slug: string; name: string };
+};
+export type Product = {
+    id: number;
+    slug: string;
+    name: string;
+    description: string | null;
+    image_url: string | null;
+    price: number;
+    is_available: boolean;
+    is_featured: boolean;
+    prep_minutes: number | null;
+    calories: number | null;
+    variants: { id: number; name: string; price: number }[];
+    groups: {
+        id: number;
+        name: string;
+        is_required: boolean;
+        max_select: number;
+        options: { id: number; name: string; price: number }[];
+    }[];
+};
+export type StoreFull = StoreCard & {
+    email: string | null;
+    address: string | null;
+    latitude: string | null;
+    longitude: string | null;
+    facebook_url: string | null;
+    instagram_url: string | null;
+    tiktok_url: string | null;
+    website_url: string | null;
+    min_order: number;
+    delivery_fee: number;
+    hours: { day: number; opens_at: string | null; closes_at: string | null; is_closed: boolean }[];
+    categories: { id: number; name: string; description: string | null; image_url: string | null; products: Product[] }[];
+    offers: PublicOffer[];
+};
