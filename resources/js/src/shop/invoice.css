@@ -1,0 +1,539 @@
+/* =====================================================
+   تصميم الفاتورة: السلة، الدفع، طلباتي، المفضلة
+   كل الكلاسات بتبدأ بـ inv عشان ما تأثرش على باقي الموقع
+   ألوان قليلة: لون الخلفية + الحبر + لون أساسي واحد (--b7)
+   ===================================================== */
+
+.sx.inv {
+    max-width: 640px;
+    margin-inline: auto;
+    padding: 20px 16px 120px;
+    display: block;
+    font-variant-numeric: tabular-nums;
+}
+.sx.inv *,
+.sx.inv *:hover,
+.sx.inv *:active {
+    transform: none;
+}
+.sx.inv h1,
+.sx.inv h2,
+.sx.inv h3,
+.sx.inv p {
+    margin: 0;
+}
+
+/* ---------- عنوان الصفحة ---------- */
+.inv-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.sx.inv .inv-top h1 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--h);
+}
+.inv-top p {
+    font-size: 13px;
+    color: var(--mu);
+}
+.sx.inv .inv-alert {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--b7);
+    border-radius: 12px;
+    color: var(--b7);
+    font-size: 14px;
+}
+
+/* ---------- ورقة الفاتورة ---------- */
+.inv-sheet {
+    margin-bottom: 20px;
+    border: 1px solid var(--ln);
+    border-radius: 16px;
+    background: var(--cr);
+    overflow: hidden;
+}
+.inv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 2px solid var(--h);
+}
+.inv-head > div {
+    min-width: 0;
+}
+.sx.inv .inv-head h2 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--h);
+}
+.inv-head p {
+    font-size: 12.5px;
+    color: var(--mu);
+}
+.inv-body {
+    padding: 16px 20px;
+}
+
+/* ---------- سطور الفاتورة ---------- */
+.inv-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--ln);
+    font-size: 14px;
+}
+.inv-line b {
+    font-weight: 600;
+    white-space: nowrap;
+}
+.inv-line.total {
+    padding-block: 16px;
+    background: var(--sd);
+    border-bottom: 0;
+    color: var(--h);
+    font-weight: 700;
+    font-size: 15px;
+}
+.inv-line.total b {
+    font-size: 20px;
+    font-weight: 700;
+}
+.inv-foot {
+    padding: 14px 20px;
+}
+
+/* ---------- قائمة الأصناف (السلة والمفضلة) ---------- */
+.inv-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.inv-items li {
+    display: grid;
+    grid-template-columns: 18px 52px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    row-gap: 10px;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--ln);
+}
+.inv-items li:last-child {
+    border-bottom: 0;
+}
+.inv-items + .inv-line {
+    border-top: 1px solid var(--ln);
+}
+.inv-no {
+    grid-column: 1;
+    font-size: 13px;
+    color: var(--mu);
+}
+.inv-name {
+    grid-column: 3;
+    min-width: 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+.inv-name b {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+}
+.inv-name small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--mu);
+}
+.inv-name small.bad {
+    color: var(--b7);
+    font-weight: 600;
+}
+.inv-price {
+    grid-column: 4;
+    font-size: 14px;
+    white-space: nowrap;
+}
+.inv-qty {
+    grid-column: 3 / -1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--ln);
+    border-radius: 10px;
+}
+.inv-qty button {
+    width: 36px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    color: var(--h);
+}
+.inv-qty button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+.inv-qty b {
+    min-width: 36px;
+    text-align: center;
+    font-size: 14px;
+    border-inline: 1px solid var(--ln);
+    line-height: 34px;
+}
+.inv-icon {
+    grid-column: 4;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--ln);
+    border-radius: 10px;
+    color: var(--b7);
+}
+.inv-actions {
+    grid-column: 3 / -1;
+    min-width: 0;
+}
+
+/* ---------- صورة المنتج ---------- */
+.inv-thumb {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--ln);
+    border-radius: 10px;
+    background: var(--sd);
+    color: var(--h);
+    font-size: 18px;
+    font-weight: 700;
+}
+.inv-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.sx.inv .inv-prod {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+.inv-prod > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- الأزرار ---------- */
+.inv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--b7);
+    border-radius: 12px;
+    background: var(--b7);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.sx.inv button.inv-btn {
+    border: 1px solid var(--b7);
+    background: var(--b7);
+    color: #fff;
+}
+.inv-btn:hover {
+    opacity: 0.88;
+}
+.sx.inv button.inv-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.sx.inv button.inv-btn.ghost {
+    background: transparent;
+    border-color: var(--ln);
+    color: var(--h);
+}
+.inv-btn.wide {
+    width: 100%;
+    height: 48px;
+}
+
+/* ---------- تبويبات الطلبات ---------- */
+.inv-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 20px;
+    padding: 4px;
+    border: 1px solid var(--ln);
+    border-radius: 14px;
+    background: var(--cr);
+}
+.inv-tabs button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 2px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--mu);
+}
+.inv-tabs i {
+    font-style: normal;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--h);
+}
+.sx.inv .inv-tabs button.on {
+    background: var(--h);
+    color: var(--bg);
+}
+.sx.inv .inv-tabs button.on i {
+    color: var(--bg);
+}
+.sx.inv .inv-none {
+    padding: 40px 0;
+    text-align: center;
+    color: var(--mu);
+}
+
+/* ---------- حالة الطلب ---------- */
+.inv-tag {
+    flex: none;
+    padding: 3px 12px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--b7);
+}
+.inv-tag.done {
+    color: var(--h);
+}
+.inv-tag.failed {
+    color: var(--mu);
+    text-decoration: line-through;
+}
+.inv-progress {
+    padding: 14px 20px 10px;
+    border-bottom: 1px solid var(--ln);
+}
+.inv-progress > div {
+    display: flex;
+    gap: 4px;
+}
+.inv-progress i {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--ln);
+}
+.inv-progress i.on {
+    background: var(--b7);
+}
+.inv-progress small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--mu);
+}
+
+/* ---------- جدول الأصناف ---------- */
+.inv-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+}
+.inv-table th,
+.inv-table td {
+    padding: 11px 6px;
+    border-bottom: 1px solid var(--ln);
+    text-align: center;
+    vertical-align: middle;
+}
+.inv-table th {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mu);
+}
+.inv-table th:first-child,
+.inv-table td:first-child {
+    padding-inline-start: 20px;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.inv-table th:nth-child(2) {
+    width: 64px;
+}
+.inv-table th:last-child {
+    width: 120px;
+}
+.inv-table th:last-child,
+.inv-table td:last-child {
+    padding-inline-end: 20px;
+    text-align: end;
+}
+.inv-table small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--mu);
+}
+
+/* ---------- الدفع: نوع الطلب والفورم ---------- */
+.inv-seg {
+    display: flex;
+    gap: 8px;
+}
+.inv-seg button {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 6px;
+    border: 1px solid var(--ln);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--mu);
+}
+.sx.inv .inv-seg button.on {
+    border: 2px solid var(--b7);
+    color: var(--h);
+    font-weight: 700;
+}
+.inv-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+}
+.inv-form label {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--h);
+}
+.inv-form label.full {
+    grid-column: 1 / -1;
+}
+.inv-form span {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+.inv-form em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--mu);
+}
+.sx.inv .inv-form input,
+.sx.inv .inv-form select {
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--ln);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px; /* 16px يمنع تكبير الشاشة تلقائيا في الآيفون */
+    font-weight: 400;
+    outline: none;
+}
+.sx.inv .inv-form input:focus,
+.sx.inv .inv-form select:focus {
+    border-color: var(--b7);
+}
+
+/* ---------- فارغ وتحميل ---------- */
+.inv-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 56px 20px;
+    border: 1px dashed var(--ln);
+    border-radius: 16px;
+    color: var(--mu);
+    text-align: center;
+}
+.sx.inv .inv-empty h3 {
+    font-size: 16px;
+    color: var(--h);
+}
+.inv-skel {
+    height: 180px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background: var(--sd);
+    animation: invFade 1s ease-in-out infinite alternate;
+}
+@keyframes invFade {
+    to {
+        opacity: 0.4;
+    }
+}
+.sx.inv :focus-visible {
+    outline: 2px solid var(--b7);
+    outline-offset: 2px;
+}
+
+/* ---------- موبايل صغير ---------- */
+@media (max-width: 420px) {
+    .sx.inv {
+        padding-inline: 12px;
+    }
+    .inv-form {
+        grid-template-columns: 1fr;
+    }
+    .inv-head,
+    .inv-body,
+    .inv-line,
+    .inv-foot,
+    .inv-progress,
+    .inv-items li {
+        padding-inline: 14px;
+    }
+    .inv-table th:first-child,
+    .inv-table td:first-child {
+        padding-inline-start: 14px;
+    }
+    .inv-table th:last-child,
+    .inv-table td:last-child {
+        padding-inline-end: 14px;
+    }
+    .inv-table th:nth-child(2) {
+        width: 52px;
+    }
+    .inv-table th:last-child {
+        width: 88px;
+    }
+    .inv-thumb {
+        width: 44px;
+        height: 44px;
+    }
+    .inv-items li {
+        grid-template-columns: 14px 44px minmax(0, 1fr) auto;
+        column-gap: 10px;
+    }
+}

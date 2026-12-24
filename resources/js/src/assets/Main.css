@@ -1738,3 +1738,66 @@ html[dir="ltr"] .pm-menu {
         border-color: #ff7b66;
     }
 }
+/* ---------- صندوق العرض ---------- */
+.sp .sp-box:has(> .sp-ln b > .sp-price) {
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--ln);
+    border-radius: 14px;
+    background: var(--cr);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+
+    & > p {
+        padding: 16px 20px;
+        background: var(--b9);
+        color: #fff;
+        font-weight: 600;
+        border-inline-start: 4px solid var(--tn);
+    }
+    & > .sp-ln {
+        align-items: center;
+        min-height: 52px;
+        padding: 12px 20px;
+        border: 0;
+        border-bottom: 1px solid var(--ln);
+        font-size: 14px;
+    }
+    & > .sp-ln:nth-of-type(even) {
+        background: color-mix(in srgb, var(--sd) 45%, transparent);
+    }
+    & > .sp-ln:has(s) {
+        color: var(--mu);
+    }
+    & > .sp-ln:has(.sp-price) {
+        min-height: 68px;
+        border-bottom: 0;
+        background: var(--sd);
+        color: var(--h);
+        font-weight: 700;
+    }
+    & .sp-price {
+        color: var(--b7);
+        font-size: 24px;
+    }
+}
+
+.sp .sp-box:has(> .sp-ln b > .sp-price) + .sp-buy {
+    gap: 10px;
+
+    & > button {
+        height: 50px;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+    & > .sp-add {
+        background: var(--b7);
+        border: 0;
+        color: #fff;
+    }
+    & > .sp-now {
+        background: transparent;
+        border: 1.5px solid var(--b7);
+        color: var(--h);
+    }
+}

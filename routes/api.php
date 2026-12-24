@@ -11,7 +11,9 @@ use App\Http\Controllers\Api\Store\StoreLinksController;
 use App\Http\Controllers\Api\Store\StoreMenuController;
 use App\Http\Controllers\Api\Store\StoreOfferController;
 use App\Http\Controllers\Api\Store\StoreOperationsController;
+use App\Http\Controllers\Api\Store\StoreOverviewController;
 use App\Http\Controllers\Api\Store\StoreProfileController;
+use App\Http\Controllers\Api\Store\StoreSalesController;
 use App\Http\Controllers\Api\Store\StoreWorkspaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,6 +37,9 @@ Route::prefix('store')->group(function () {
     Route::post('logout', [StoreAuthController::class, 'logout']);
 
     Route::middleware('auth:sanctum')->group(function () {
+        // الرئيسية: الإحصائيات والماليات
+        Route::get('my/overview', StoreOverviewController::class)->middleware('throttle:60,1');
+
         Route::get('my/profile', [StoreProfileController::class, 'show']);
         Route::get('my/operations', [StoreOperationsController::class, 'show']);
         Route::put('my/operations', [StoreOperationsController::class, 'update'])->middleware('throttle:30,1');
@@ -53,6 +58,13 @@ Route::prefix('store')->group(function () {
             Route::post('{id?}', [StoreOfferController::class, 'save'])->whereNumber('id');
             Route::delete('{id}', [StoreOfferController::class, 'destroy'])->whereNumber('id');
         });
+
+        // الطلبات والعملاء
+        Route::get('my/orders', [StoreSalesController::class, 'orders']);
+        Route::get('my/orders/{id}', [StoreSalesController::class, 'order'])->whereNumber('id');
+        Route::patch('my/orders/{id}/status', [StoreSalesController::class, 'status'])
+            ->whereNumber('id')->middleware('throttle:60,1');
+        Route::get('my/customers', [StoreSalesController::class, 'customers']);
 
         Route::get('my/links', [StoreLinksController::class, 'show']);
         Route::put('my/links', [StoreLinksController::class, 'update'])->middleware('throttle:20,1');
@@ -89,3 +101,4 @@ Route::prefix('admin')->group(function () {
 });
 
 require __DIR__ . '/store_types.php';
+require __DIR__ . '/shop.php';

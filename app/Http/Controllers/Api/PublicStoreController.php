@@ -113,13 +113,14 @@ class PublicStoreController extends Controller
     private function latestProducts(Collection $stores): Collection
     {
         $byId = $stores->keyBy('id');
-        $products = DB::table('products')
+        // شوية أصناف من كل قسم، عشان "الرائجة" متبقاش كلها من قسم واحد
+        $products = $stores->groupBy('store_type_id')->flatMap(fn ($group) => DB::table('products')
             ->join('categories', 'categories.id', '=', 'products.category_id')
-            ->whereIn('products.store_id', $byId->keys())
+            ->whereIn('products.store_id', $group->pluck('id'))
             ->where('categories.is_active', true)->whereNull('categories.deleted_at')
             ->where('products.is_available', true)->whereNull('products.deleted_at')
             ->orderByDesc('products.is_featured')->orderByDesc('products.id')
-            ->limit(12)->get(['products.*']);
+            ->limit(12)->get(['products.*']))->values();
         $sizes = DB::table('product_variants')->whereIn('product_id', $products->pluck('id'))
             ->where('is_available', true)->get()->groupBy('product_id');
 

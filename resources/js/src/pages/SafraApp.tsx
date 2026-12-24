@@ -288,16 +288,49 @@ export default function SafraApp() {
         return () => window.clearTimeout(id);
     }, [epoch]);
 
-    const all = data?.stores ?? [];
-    // الفلترة بتشتغل لما المتاجر يبقى ليها type_id من الباك اند
-    const canFilter = all.some((s) => s.type_id != null);
-    const inType = all.filter(
-        (s) => !canFilter || typeId === null || s.type_id === typeId,
+    const activeTypes = types.items.filter(isOn);
+    const activeIds = new Set(activeTypes.map((c) => c.id));
+
+    // متاجر الأقسام "قريباً" مش بتظهر
+    const all = (data?.stores ?? []).filter(
+        (s) => s.type_id == null || activeIds.has(s.type_id),
     );
-    const top = [...inType]
+
+    const isOpen = (s: StoreCard) => s.is_open === true && !!s.is_accepting;
+    // المفتوح الأول، وبعدين الأعلى تقييم
+    const byBest = (a: StoreCard, b: StoreCard) =>
+        Number(isOpen(b)) - Number(isOpen(a)) ||
+        (b.rating ?? 0) - (a.rating ?? 0);
+
+    // أقسام الواجهة: أكتر 3 أقسام فيها متاجر مفتوحة
+    const featured = activeTypes
+        .map((type) => {
+            const list = all.filter((s) => s.type_id === type.id).sort(byBest);
+            return { type, list, open: list.filter(isOpen).length };
+        })
+        .filter((x) => x.list.length > 0)
+        .sort((a, b) => b.open - a.open || b.list.length - a.list.length)
+        .slice(0, 3);
+
+    // القسم المختار، ولو "الكل" يبقى أقسام الواجهة بس
+    const shownIds = new Set(
+        typeId === null ? featured.map((x) => x.type.id) : [typeId],
+    );
+    // لو المتاجر مالهاش أقسام خالص، اعرضها كلها
+    const inShown = (s: (typeof all)[number]) =>
+        featured.length === 0 || (s.type_id != null && shownIds.has(s.type_id));
+
+    const pool = all.filter(inShown);
+    const top = [...pool]
         .sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0))
         .slice(0, 6);
-    const activeTypes = types.items.filter(isOn);
+    const slugs = new Set(pool.map((s) => s.slug));
+    const products = (data?.products ?? [])
+        .filter((p) => slugs.has(p.store.slug))
+        .slice(0, 12);
+    const offers = (data?.offers ?? []).filter(
+        (o) => typeId === null || slugs.has(o.store.slug),
+    );
 
     const pickType = (id: number) => {
         setTypeId(id);
@@ -306,9 +339,26 @@ export default function SafraApp() {
             ?.scrollIntoView({ behavior: "smooth" });
     };
 
+    // البحث بيدور في كل الأقسام المفعّلة (أو القسم المختار)
     const q = query.trim().toLowerCase();
-    const stores = inType.filter((s) =>
-        [s.name, s.city, s.area].join(" ").toLowerCase().includes(q),
+    const stores = (typeId === null && q ? all : pool)
+        .filter((s) =>
+            [s.name, s.city, s.area].join(" ").toLowerCase().includes(q),
+        )
+        .sort(byBest);
+    const grouped = typeId === null && !q && featured.length > 0;
+
+    const storeList = (list: typeof all) => (
+        <div className="list">
+            {list.map((s) => (
+                <StoreRow
+                    key={s.slug}
+                    s={s}
+                    fav={has(s.slug)}
+                    onFav={() => toggle(s.slug)}
+                />
+            ))}
+        </div>
     );
 
     return (
@@ -340,9 +390,9 @@ export default function SafraApp() {
                     <div className="sh">
                         <h2>{t("latestOffers")}</h2>
                     </div>
-                    {data?.offers.length ? (
+                    {offers.length ? (
                         <div className="hs">
-                            {data.offers.map((o) => (
+                            {offers.map((o) => (
                                 <OfferTile key={o.id} o={o} />
                             ))}
                         </div>
@@ -391,13 +441,13 @@ export default function SafraApp() {
                     </section>
                 )}
 
-                {!!data?.products?.length && (
+                {products.length > 0 && (
                     <section className="sec">
                         <div className="sh">
                             <h2>{t("trending")}</h2>
                         </div>
                         <div className="hs">
-                            {data.products.map((p) => (
+                            {products.map((p) => (
                                 <Link
                                     key={p.id}
                                     className="card"
@@ -426,8 +476,18 @@ export default function SafraApp() {
                 )}
 
                 <section className="sec" id="places">
-                    <div className="sh">
-                        <h2>{t("allPlaces")}</h2>
+                    <div
+                        className="sh"
+                        hidden={grouped}
+                        style={grouped ? { display: "none" } : undefined}
+                    >
+                        <h2>
+                            {typeId === null
+                                ? t("allPlaces")
+                                : activeTypes
+                                      .filter((c) => c.id === typeId)
+                                      .map(typeName)}
+                        </h2>
                     </div>
                     <label className="sb" style={{ marginBottom: 12 }}>
                         <Icon n="search" />
@@ -451,22 +511,34 @@ export default function SafraApp() {
                         </button>
                     )}
                     {!data && !failed && <div className="empty">…</div>}
-                    {data && !stores.length && (
+                    {data && !grouped && !stores.length && (
                         <div className="empty">
                             {tx({ ar: "مفيش أماكن", en: "No places found" })}
                         </div>
                     )}
-                    <div className="list">
-                        {stores.map((s) => (
-                            <StoreRow
-                                key={s.slug}
-                                s={s}
-                                fav={has(s.slug)}
-                                onFav={() => toggle(s.slug)}
-                            />
-                        ))}
-                    </div>
+                    {!grouped && storeList(stores)}
                 </section>
+
+                {grouped &&
+                    featured.map(({ type, list }) => (
+                        <section className="sec" key={type.id}>
+                            <div className="sh">
+                                <h2>{typeName(type)}</h2>
+                                <button
+                                    type="button"
+                                    onClick={() => pickType(type.id)}
+                                    style={{
+                                        fontWeight: 600,
+                                        fontSize: 13,
+                                        color: "var(--b5)",
+                                    }}
+                                >
+                                    {tx({ ar: "عرض الكل", en: "View all" })}
+                                </button>
+                            </div>
+                            {storeList(list.slice(0, 6))}
+                        </section>
+                    ))}
             </main>
 
             <BottomNav />

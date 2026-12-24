@@ -14,6 +14,7 @@ import PublicStorePage from "./pages/PublicStorePage";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import { shopRoutes } from "./shop/pages";
 import type { Portal } from "./types/auth";
 
 /** بيحدد البوابة من المسار ويمررها لـ AuthProvider */
@@ -54,6 +55,9 @@ export default function App() {
                             path="/s/:slug/o/:offer"
                             element={<PublicStorePage />}
                         />
+
+                        {/* السلة، إتمام الطلب، طلباتي، المفضلة */}
+                        {shopRoutes}
 
                         {/* دخول وتسجيل العميل: مقفولين لو مسجّل دخول */}
                         <Route
