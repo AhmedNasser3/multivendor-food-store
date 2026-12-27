@@ -1,15 +1,18 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthLayout from "../../components/auth/AuthLayout";
-import Field from "../../components/auth/Field";
-import PasswordField from "../../components/auth/PasswordField";
+import {
+    AuthField,
+    AuthPassword,
+    ICONS,
+} from "../../components/auth/AuthFields";
 import { useSettings } from "../../context/SettingsContext";
 import { useAdminAuth } from "../../hooks/useAdminAuth";
 import { useAuthText } from "../../i18n/authText";
 import { loginOk } from "../../lib/validators";
 import { AUTH_ROUTES } from "../../routes.auth";
 
-/** دخول إدارة المنصة (سوبر أدمن / أدمن / دعم فني). مفيش تابات هنا عن قصد. */
+/** دخول إدارة المنصة. مفيش تابات هنا عن قصد. */
 export default function AdminLogin() {
     const { t } = useSettings();
     const a = useAuthText();
@@ -21,7 +24,9 @@ export default function AdminLogin() {
     const [password, setPassword] = useState("");
     const [clientError, setClientError] = useState("");
 
-    const from = (location.state as { from?: string } | null)?.from ?? AUTH_ROUTES.adminDashboard;
+    const from =
+        (location.state as { from?: string } | null)?.from ??
+        AUTH_ROUTES.adminDashboard;
 
     const submit = async (e: FormEvent) => {
         e.preventDefault();
@@ -46,14 +51,15 @@ export default function AdminLogin() {
             footer={
                 <>
                     {a("adminNoAccount")}{" "}
-                    <Link to={AUTH_ROUTES.adminRegister} style={{ color: "var(--b5)", fontWeight: 700 }}>
+                    <Link to={AUTH_ROUTES.adminRegister}>
                         {a("adminRegisterLink")}
                     </Link>
                 </>
             }
         >
-            <Field
+            <AuthField
                 label={a("loginId")}
+                icon={ICONS.user}
                 dir="ltr"
                 placeholder={a("loginIdPh")}
                 value={id}
@@ -61,13 +67,12 @@ export default function AdminLogin() {
                 autoComplete="username"
                 error={fieldErrors.login}
             />
-            <PasswordField
+            <AuthPassword
                 label={t("password")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
                 error={fieldErrors.password}
-                toggle
             />
         </AuthLayout>
     );

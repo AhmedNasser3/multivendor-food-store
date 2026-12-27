@@ -1,0 +1,5 @@
+/* الصقهم في آخر customer.css */
+:root{--b5:var(--red);--mu:var(--mute)}
+a.btn,a.ib{text-decoration:none}
+a.ib{color:inherit}
+.frm input[type=checkbox]{display:inline;width:auto;margin:0;padding:0}

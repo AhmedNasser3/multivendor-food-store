@@ -1,0 +1,126 @@
+.ct-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 16px;
+    align-items: start;
+}
+.ct-sum {
+    position: sticky;
+    top: 104px;
+}
+.ct-bad {
+    color: var(--red) !important;
+}
+.ct-qty {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: max-content;
+    margin-top: 8px;
+    padding: 4px;
+    border-radius: 99px;
+    background: var(--soft);
+}
+.ct-qty button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--red);
+}
+.wl-stores {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+}
+.wl-store {
+    position: relative;
+    flex: 0 0 104px;
+    text-align: center;
+}
+.wl-store a {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+}
+.wl-logo {
+    display: grid;
+    place-items: center;
+    width: 92px;
+    height: 92px;
+    overflow: hidden;
+    border-radius: 50%;
+    border: 3px solid var(--red);
+    background: var(--soft);
+    font-size: 30px;
+    font-weight: 900;
+}
+.wl-store button {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff;
+}
+.wl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+.wl-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+}
+.wl-img {
+    display: grid;
+    place-items: center;
+    height: 170px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--soft);
+    color: var(--red);
+    font-size: 40px;
+    font-weight: 900;
+}
+.wl-img img,
+.wl-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.wl-card .sx-acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto !important;
+}
+@media (max-width: 1100px) {
+    .ct-group {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+    .ct-sum {
+        position: static;
+    }
+}
+@media (max-width: 600px) {
+    .wl-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .wl-img {
+        height: 120px;
+    }
+}

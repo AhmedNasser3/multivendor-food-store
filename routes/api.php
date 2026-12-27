@@ -86,6 +86,9 @@ Route::prefix('admin')->group(function () {
         Route::get('stores', [AdminStoreController::class, 'index']);
         Route::patch('stores/{store}/status', [AdminStoreController::class, 'status']);
         Route::delete('stores/{store}', [AdminStoreController::class, 'destroy']);
+
+        // إدارة المتجر بالكامل من لوحة الأدمن
+        require __DIR__ . '/admin_store.php';
     });
 
     Route::middleware(['auth:sanctum', 'platform.admin:platform.users.manage'])->group(function () {

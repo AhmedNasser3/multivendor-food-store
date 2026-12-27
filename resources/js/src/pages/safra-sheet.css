@@ -1,0 +1,177 @@
+/* قلوب المتاجر والعروض مخفية: المفضلة للمنتجات بس */
+.art.brand .fav,
+.big-c .fav {
+    display: none !important;
+}
+
+/* مسافة بين كلمة "المنيو" وأقسامها، من غير أي تعديل على كروت المنتجات */
+#ov #sh .pad > h2:has(+ .chips) {
+    margin: 28px 0 16px;
+    line-height: 1.5;
+}
+
+/* ===== نافذة المنتج ===== */
+.sfp-over {
+    --bg: #fff;
+    --ink: #241a15;
+    --line: #241a1522;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: #0008;
+}
+html.dark .sfp-over {
+    --bg: #1c1c1e;
+    --ink: #f5f1ee;
+    --line: #ffffff24;
+}
+.sfp {
+    width: 100%;
+    max-width: 560px;
+    max-height: 92dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 24px 24px 0 0;
+}
+.sfp button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+.sfp button:focus-visible {
+    outline: 2px solid #ff6a1a;
+    outline-offset: 2px;
+}
+.sfp-cover {
+    flex: none;
+    height: clamp(130px, 26dvh, 230px);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff6a1a, #e2230f) center / cover;
+}
+.sfp-cover button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bg);
+    font-size: 20px;
+}
+.sfp-cover button.on {
+    color: #e2230f;
+}
+.sfp-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 20px 20px;
+}
+.sfp-body h2 {
+    margin: 0 0 8px;
+}
+.sfp-body p {
+    margin: 0 0 8px;
+    line-height: 1.8;
+}
+.sfp-body h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 20px 0 10px;
+    font-size: 16px;
+}
+.sfp-body small {
+    font-weight: 400;
+    opacity: 0.65;
+}
+.sfp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+}
+.sfp-opt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 56px;
+    padding: 10px 14px;
+    text-align: start;
+    background: transparent;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+}
+.sfp-opt.on {
+    border-color: #ff6a1a;
+    background: #ff6a1a1f;
+}
+.sfp-opt b {
+    font-size: 13px;
+}
+.sfp-error {
+    color: #e2230f;
+}
+.sfp-dock {
+    flex: none;
+    display: flex;
+    gap: 12px;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+}
+.sfp-qty {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+}
+.sfp-qty button {
+    width: 44px;
+    height: 48px;
+    border: 0;
+    background: transparent;
+    font-size: 20px;
+}
+.sfp-qty b {
+    min-width: 24px;
+    text-align: center;
+}
+.sfp .sfp-main,
+.sfp .sfp-ghost {
+    flex: 1;
+    min-height: 52px;
+    min-width: 0;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: transparent;
+}
+.sfp .sfp-main {
+    border: 0;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6a1a, #e2230f);
+    font-weight: 700;
+}
+.sfp .sfp-main:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+@media (min-width: 701px) {
+    .sfp-over {
+        align-items: center;
+        padding: 24px;
+    }
+    .sfp {
+        border-radius: 24px;
+    }
+}

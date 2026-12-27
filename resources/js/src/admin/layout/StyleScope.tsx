@@ -4,7 +4,7 @@ import { AUTH_ROUTES } from "../../routes.auth";
 import { ADMIN_BASE } from "./adminNav";
 
 // ?inline = الـ CSS بيرجع كنص (من غير ما يتحقن تلقائي)، فنتحكم إحنا في تحميله.
-import mainCss from "../../assets/Main.css?inline";
+import mainCss from "../../assets/customer.css?inline";
 import adminCss from "../../assets/admin.css?inline";
 
 /** لوحة الأدمن = كل مسار تحت /admin ما عدا صفحة دخول الأدمن (دي بتستخدم Main.css). */

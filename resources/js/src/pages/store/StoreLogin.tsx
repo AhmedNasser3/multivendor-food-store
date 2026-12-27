@@ -1,8 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthLayout from "../../components/auth/AuthLayout";
-import Field from "../../components/auth/Field";
-import PasswordField from "../../components/auth/PasswordField";
+import {
+    AuthField,
+    AuthPassword,
+    ICONS,
+    RememberRow,
+} from "../../components/auth/AuthFields";
 import { useSettings } from "../../context/SettingsContext";
 import { useStoreAuth } from "../../hooks/useStoreAuth";
 import { useAuthText } from "../../i18n/authText";
@@ -10,7 +14,7 @@ import { loginOk } from "../../lib/validators";
 import { ROUTES } from "../../routes";
 import { AUTH_ROUTES } from "../../routes.auth";
 
-/** دخول أصحاب المتاجر والموظفين (باريستا / مدير / مسؤول منيو ...) */
+/** دخول أصحاب المتاجر والموظفين */
 export default function StoreLogin() {
     const { t } = useSettings();
     const a = useAuthText();
@@ -19,11 +23,13 @@ export default function StoreLogin() {
     const { login, loading, error, fieldErrors, reset } = useStoreAuth();
 
     const [id, setId] = useState("");
-    const [password, setPassword] = useState("");
     const [remember, setRemember] = useState(true);
+    const [password, setPassword] = useState("");
     const [clientError, setClientError] = useState("");
 
-    const from = (location.state as { from?: string } | null)?.from ?? AUTH_ROUTES.storeDashboard;
+    const from =
+        (location.state as { from?: string } | null)?.from ??
+        AUTH_ROUTES.storeDashboard;
 
     const submit = async (e: FormEvent) => {
         e.preventDefault();
@@ -49,14 +55,15 @@ export default function StoreLogin() {
             footer={
                 <>
                     {a("noStoreAccount")}{" "}
-                    <Link to={AUTH_ROUTES.storeRegister} style={{ color: "var(--b5)", fontWeight: 700 }}>
+                    <Link to={AUTH_ROUTES.storeRegister}>
                         {a("registerStoreNow")}
                     </Link>
                 </>
             }
         >
-            <Field
+            <AuthField
                 label={a("loginId")}
+                icon={ICONS.user}
                 dir="ltr"
                 placeholder={a("loginIdPh")}
                 value={id}
@@ -64,29 +71,20 @@ export default function StoreLogin() {
                 autoComplete="username"
                 error={fieldErrors.login}
             />
-
-            <PasswordField
+            <AuthPassword
                 label={t("password")}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
                 error={fieldErrors.password}
-                toggle
             />
-
-            <div className="ln" style={{ marginTop: 8, alignItems: "center" }}>
-                <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: 13 }}>
-                    <input
-                        type="checkbox"
-                        checked={remember}
-                        onChange={(e) => setRemember(e.target.checked)}
-                    />
-                    {a("remember")}
-                </label>
-                <Link to={ROUTES.forgot} style={{ color: "var(--b5)", fontWeight: 600, fontSize: 13 }}>
-                    {t("forgot")}
-                </Link>
-            </div>
+            <RememberRow
+                label={a("remember")}
+                checked={remember}
+                onChange={setRemember}
+                forgotTo={ROUTES.forgot}
+                forgot={t("forgot")}
+            />
         </AuthLayout>
     );
 }

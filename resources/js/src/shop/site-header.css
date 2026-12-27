@@ -1,0 +1,21 @@
+/* contents: عشان الهيدر يفضل ثابت وانت بتنزل */
+.only-header,
+.only-header > div {
+    display: contents;
+}
+.only-header main,
+.only-header footer,
+.only-header #load,
+.only-header #ov:has(.splash) {
+    display: none !important;
+}
+.only-header .wrap {
+    display: block;
+    padding: 0;
+}
+/* على الكمبيوتر الصفحات ليها سايد بار خاص بيها */
+@media (min-width: 901px) {
+    .only-header .side {
+        display: none;
+    }
+}
